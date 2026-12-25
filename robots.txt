@@ -1,5 +1,7 @@
 User-agent: * 
-Disallow: 
+Disallow: /reviews
+Disallow: /reviews.html
+Disallow: /downloads/
 
 # Sitemap files
 Sitemap: https://gorillahousebooks.com/sitemap.xml

@@ -116,6 +116,9 @@ header.book-page .nanoworld {background-color: rgba(46, 84, 36, 0.8);}
 .nanoworld .btn-outline-book {color:#2e5424;border-color:#2e5424;}
 .nanoworld .btn-outline-book:hover {background-color:#2e5424;border-color:#2e5424;color:white;}
 
+/*--frank nano saga--*/
+header.book-page .frank-nano-saga {background: linear-gradient(135deg, rgba(23, 72, 131, 0.9) 0%, rgba(18, 20, 26, 0.84) 50%, rgba(156, 27, 1, 0.88) 100%);}
+
 
 /*--dog walker--*/
 header.book-page .dog-walker {background-color: rgba(207, 54, 60, 0.8);}

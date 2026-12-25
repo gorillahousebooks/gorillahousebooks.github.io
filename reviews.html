@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Reviewers - Gorilla House Books</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="referrer" content="no-referrer">
+
+    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,900;1,300&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/10a2b740b5.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Password Gate */
+        .reviews-gate-section {
+            margin-top: 46px;
+            min-height: calc(100vh - 220px);
+            background: #111 url('images/ep_naturalblack.webp') repeat;
+            display: flex;
+            align-items: center;
+            padding: 3.5rem 0;
+        }
+
+        .reviews-gate-card {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .reviews-gate-top-bar {
+            height: 6px;
+            background: linear-gradient(90deg, #175e9f 0%, #28a745 50%, #9c1b01 100%);
+        }
+
+        .reviews-logo-mark {
+            width: 72px;
+            height: 72px;
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+            display: inline-block;
+        }
+
+        .reviews-btn-icon {
+            vertical-align: -3px;
+        }
+
+        .reviews-gate-card .form-control {
+            height: 48px;
+            font-size: 1rem;
+            border-color: #ced4da;
+        }
+
+        .reviews-gate-card .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.18);
+        }
+
+        .reviews-unlock-btn {
+            background-color: #1a1a1a;
+            border-color: #1a1a1a;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .reviews-unlock-btn:hover,
+        .reviews-unlock-btn:focus {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        @keyframes reviewsShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .reviews-shake {
+            animation: reviewsShake 0.36s ease;
+        }
+
+        /* Unlocked State */
+        #reviews-unlocked {
+            animation: reviewsFadeIn 0.35s ease;
+        }
+
+        @keyframes reviewsFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reviews-hero-overlay {
+            padding: 4rem 1.5rem;
+        }
+
+        .reviews-hero .container {
+            padding: 0;
+            margin-bottom: 0;
+        }
+
+        .reviews-hero h1 {
+            font-size: 3.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            filter: drop-shadow(3px 3px 0px #000000);
+        }
+
+        .reviews-hero-subtitle {
+            font-size: 1.55rem;
+            letter-spacing: 2px;
+            color: #ffffff;
+            filter: drop-shadow(2px 2px 0px #000000);
+        }
+
+        /* Download Cards */
+        .reviews-book-card {
+            border-radius: 10px;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e9ecef !important;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .reviews-book-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .reviews-card-accent {
+            height: 6px;
+            width: 100%;
+        }
+
+        .reviews-card-nanoland .reviews-card-accent {
+            background-color: #175e9f;
+        }
+
+        .reviews-card-nanoman .reviews-card-accent {
+            background-color: #9c1b01;
+        }
+
+        .reviews-series-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+        }
+
+        .reviews-card-nanoland .reviews-series-badge {
+            background-color: rgba(23, 94, 159, 0.1);
+            color: #175e9f;
+        }
+
+        .reviews-card-nanoman .reviews-series-badge {
+            background-color: rgba(156, 27, 1, 0.1);
+            color: #9c1b01;
+        }
+
+        .reviews-cover-link {
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .reviews-cover-img {
+            display: block;
+            width: 100%;
+            max-width: 240px;
+            height: auto;
+            margin: 0 auto;
+            transition: transform 0.25s ease;
+        }
+
+        .reviews-cover-link:hover .reviews-cover-img {
+            transform: scale(1.025);
+        }
+
+        .reviews-title-link {
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .reviews-card-nanoland .reviews-title-link:hover {
+            color: #175e9f;
+            text-decoration: none;
+        }
+
+        .reviews-card-nanoman .reviews-title-link:hover {
+            color: #9c1b01;
+            text-decoration: none;
+        }
+
+        .reviews-file-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #555;
+            background: #f4f6f8;
+            border: 1px solid #e5e8ec;
+            border-radius: 999px;
+            padding: 0.3rem 0.9rem;
+        }
+
+        .reviews-dl-btn {
+            color: #fff !important;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            padding: 0.8rem 1.25rem;
+            border-radius: 6px;
+            border: none;
+            transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .reviews-dl-btn:hover,
+        .reviews-dl-btn:focus {
+            color: #fff !important;
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .reviews-dl-nanoland {
+            background-color: #175e9f;
+        }
+
+        .reviews-dl-nanoman {
+            background-color: #9c1b01;
+        }
+
+        .reviews-secondary-link {
+            color: #666;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .reviews-card-nanoland .reviews-secondary-link:hover {
+            color: #175e9f;
+            text-decoration: underline;
+        }
+
+        .reviews-card-nanoman .reviews-secondary-link:hover {
+            color: #9c1b01;
+            text-decoration: underline;
+        }
+
+        /* Help Bar */
+        .reviews-help-bar {
+            background-color: #f8f9fa;
+            border: 1px solid #e5e8ec;
+        }
+
+        .reviews-help-bar a {
+            color: #175e9f;
+            font-weight: 500;
+            text-decoration: underline;
+        }
+
+        .reviews-help-icon {
+            font-size: 1.4rem;
+            color: #28a745;
+        }
+
+        /* Author Note */
+        .reviews-author-note {
+            line-height: 1.7;
+            color: #333;
+        }
+
+        @media (max-width: 767px) {
+            .reviews-hero-overlay {
+                padding: 2.75rem 1rem;
+            }
+            .reviews-hero h1 {
+                font-size: 2.2rem;
+            }
+            .reviews-hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<multi-nav></multi-nav>
+
+<!-- Password Gate -->
+<section id="reviews-gate" class="reviews-gate-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+                <div id="reviews-gate-card" class="reviews-gate-card">
+                    <div class="reviews-gate-top-bar"></div>
+                    <div class="p-4 p-md-5 text-center">
+                        <img src="images/favicon.png" alt="Gorilla House" class="reviews-logo-mark mb-3">
+                        <h1 class="display-7 mb-2" style="font-size: 1.75rem;">Reviewers</h1>
+                        <p class="text-muted small mb-4">
+                            This private page is for reviewers. Enter the password you received to unlock your downloads.
+                        </p>
+
+                        <form id="reviews-gate-form" novalidate>
+                            <div class="form-group text-left">
+                                <label for="reviews-password" class="small font-weight-bold text-uppercase text-muted">Password</label>
+                                <input
+                                    type="password"
+                                    id="reviews-password"
+                                    class="form-control"
+                                    placeholder="Enter password"
+                                    autocomplete="off"
+                                    autocapitalize="none"
+                                    autocorrect="off"
+                                    spellcheck="false"
+                                    required
+                                    autofocus
+                                >
+                            </div>
+
+                            <div id="reviews-error" class="alert alert-danger py-2 px-3 small text-left d-none" role="alert">
+                                Incorrect password. Please double-check and try again.
+                            </div>
+
+                            <button type="submit" class="btn btn-block reviews-unlock-btn mt-3">
+                                Unlock Downloads
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Unlocked Content Target -->
+<div id="reviews-unlocked" class="d-none"></div>
+
+<!-- Unlocked Content Template (edit text/note freely; EPUB download URLs are decrypted on unlock) -->
+<template id="reviews-content-template">
+    <header class="book-page nanoland-header reviews-hero">
+        <div class="frank-nano-saga reviews-hero-overlay">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-12 text-center">
+                        <h1 class="display-4 mb-2">The Frank Nano Saga</h1>
+                        <p class="display-7 reviews-hero-subtitle mb-0">EPUBs for Reviewers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5 reviews-main">
+        <div class="row justify-content-center mb-4">
+            <div class="col-12 col-lg-10 text-center">
+                <p class="lead text-muted mb-0">Choose either book below to download your DRM-free EPUB edition directly to your device.</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <!-- Nanoland Card -->
+            <div class="col-12 col-md-6 col-lg-5 mb-4 d-flex">
+                <div class="card reviews-book-card reviews-card-nanoland w-100 border-0 shadow-sm">
+                    <div class="reviews-card-accent"></div>
+                    <a href="#" data-epub="nanoland" download="Nanoland - Jack McGuigan.epub" class="reviews-cover-link d-block text-center pt-3 px-3" aria-label="Download Nanoland EPUB">
+                        <img src="images/nanoland-lg.webp" alt="Nanoland by Jack McGuigan cover" class="img-fluid reviews-cover-img">
+                    </a>
+                    <div class="card-body d-flex flex-column px-4 pb-4 pt-1">
+                        <div class="text-center mb-3 flex-grow-1">
+                            <h2 class="display-7 mb-2">
+                                <a href="#" data-epub="nanoland" download="Nanoland - Jack McGuigan.epub" class="reviews-title-link">Nanoland</a>
+                            </h2>
+                            <div class="mb-3">
+                                <span class="badge reviews-series-badge">Book I</span>
+                            </div>
+                            <p class="text-muted small mb-3">Welcome to Nanoland, where all your dreams can come true. But when those dreams turn deadly, survival becomes the ultimate fantasy.</p>
+                            <div class="reviews-file-meta">
+                                <span>EPUB</span>
+                                <span>&bull;</span>
+                                <span>3.0 MB</span>
+                                <span>&bull;</span>
+                                <span>296 Pages</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-2 text-center">
+                            <a href="#" data-epub="nanoland" download="Nanoland - Jack McGuigan.epub" class="btn btn-lg btn-block reviews-dl-btn reviews-dl-nanoland">
+                                <svg class="reviews-btn-icon mr-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Nanoland
+                            </a>
+                            <a href="nanoland.html" class="reviews-secondary-link d-inline-block mt-3 small">View book info</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nanoman Card -->
+            <div class="col-12 col-md-6 col-lg-5 mb-4 d-flex">
+                <div class="card reviews-book-card reviews-card-nanoman w-100 border-0 shadow-sm">
+                    <div class="reviews-card-accent"></div>
+                    <a href="#" data-epub="nanoman" download="Nanoman - Jack McGuigan.epub" class="reviews-cover-link d-block text-center pt-3 px-3" aria-label="Download Nanoman EPUB">
+                        <img src="images/nanoman-lg.webp" alt="Nanoman by Jack McGuigan cover" class="img-fluid reviews-cover-img">
+                    </a>
+                    <div class="card-body d-flex flex-column px-4 pb-4 pt-1">
+                        <div class="text-center mb-3 flex-grow-1">
+                            <h2 class="display-7 mb-2">
+                                <a href="#" data-epub="nanoman" download="Nanoman - Jack McGuigan.epub" class="reviews-title-link">Nanoman</a>
+                            </h2>
+                            <div class="mb-3">
+                                <span class="badge reviews-series-badge">Book II</span>
+                            </div>
+                            <p class="text-muted small mb-3">Before the park fell, the chaos came home. Thirteen-year-old Mike Murray has a secret: his whole body is made of shape-shifting pixels.</p>
+                            <div class="reviews-file-meta">
+                                <span>EPUB</span>
+                                <span>&bull;</span>
+                                <span>6.4 MB</span>
+                                <span>&bull;</span>
+                                <span>352 Pages</span>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-2 text-center">
+                            <a href="#" data-epub="nanoman" download="Nanoman - Jack McGuigan.epub" class="btn btn-lg btn-block reviews-dl-btn reviews-dl-nanoman">
+                                <svg class="reviews-btn-icon mr-2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download Nanoman
+                            </a>
+                            <a href="nanoman.html" class="reviews-secondary-link d-inline-block mt-3 small">View book info</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reading Help Note -->
+        <div class="row justify-content-center mt-2 mb-5">
+            <div class="col-12 col-lg-10">
+                <div class="reviews-help-bar d-flex flex-column flex-md-row align-items-center justify-content-between p-3 rounded">
+                    <div class="d-flex align-items-center text-center text-md-left mb-2 mb-md-0">
+                        <span class="small text-secondary">
+                            <strong>Opening your EPUB:</strong> Compatible with Apple Books, Kobo, Nook, Google Play Books, Calibre, and Kindle (via <a href="https://www.amazon.com/sendtokindle" target="_blank" rel="noopener noreferrer">Send to Kindle</a>).
+                        </span>
+                    </div>
+                    <span class="badge badge-light border text-muted px-2 py-1 ml-md-3 text-nowrap">DRM-Free Files</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Author Note (edit freely right here) -->
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="reviews-author-note bg-light border p-4 p-md-5 about">
+                    <h2 class="display-6 font-weight-bold border-bottom pb-2 mb-4">Thanks for reading!</h2>
+                    <p>
+                        If you enjoy these books, please consider leaving an honest review somewhere on the internet. Reviews help other readers find these books, which gives me more time to write new ones.
+                    </p>
+                    <p>
+                        Having any trouble getting either EPUB onto your e-reader? Let me know at <a href="mailto:jack@gorillahousebooks.com">jack@gorillahousebooks.com</a> and I'll help get it sorted out.
+                    </p>
+                    <p class="mb-0">
+                        Your friend in time,<br>
+                        <strong class="display-6">Jack</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</template>
+
+<multi-footer></multi-footer>
+<script src="js/headerFooter.js"></script>
+
+<a href="javascript:void(0);" id="back-to-top" title="Back to top"><i class="fas fa-chevron-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"
+integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<script>
+(function () {
+    'use strict';
+
+    var VERIFY_HASH = "49c50036f9dfc253d0529f51eb1337445c42ded645245b0569046994fcb4ef09";
+    var ENCRYPTED_LINKS = "1CrFBLJ5p0GUvVKw1rTmRQJT61XQeNCZMmJ/qIfV87GvaAIjFxlO2Oc5QZ6O5tGF3Md4sp+NbW36ti3Ji/eniwSMQnzUEeq9ywhzKgPVnp2eKqIzGUGyRO50XjEuNaoob8oScxmO0M5T+OM2RPtrvPA3bOGE3490LddiGjxDzuv7tpp7YFQaTk13BGNE06rq";
+    var SESSION_KEY = "ghb_reviews_k_v1";
+
+    function sha256Bytes(bytes) {
+        var K = [
+            0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+            0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+            0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+            0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+            0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+            0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+            0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+            0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+        ];
+        var H = [
+            0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+            0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+        ];
+
+        var l = bytes.length;
+        var bitLenHi = Math.floor((l * 8) / 0x100000000);
+        var bitLenLo = (l * 8) >>> 0;
+        var paddedLen = Math.ceil((l + 9) / 64) * 64;
+        var padded = new Uint8Array(paddedLen);
+        padded.set(bytes);
+        padded[l] = 0x80;
+        var dv = new DataView(padded.buffer);
+        dv.setUint32(paddedLen - 8, bitLenHi, false);
+        dv.setUint32(paddedLen - 4, bitLenLo, false);
+
+        var W = new Uint32Array(64);
+        function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+        for (var offset = 0; offset < paddedLen; offset += 64) {
+            var i;
+            for (i = 0; i < 16; i++) W[i] = dv.getUint32(offset + i * 4, false);
+            for (i = 16; i < 64; i++) {
+                var s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+                var s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+                W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+            }
+            var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+            for (i = 0; i < 64; i++) {
+                var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                var ch = (e & f) ^ (~e & g);
+                var temp1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+                var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                var maj = (a & b) ^ (a & c) ^ (b & c);
+                var temp2 = (S0 + maj) >>> 0;
+                h = g; g = f; f = e; e = (d + temp1) >>> 0;
+                d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+            }
+            H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+            H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+            H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+            H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+
+        var out = new Uint8Array(32);
+        var outDv = new DataView(out.buffer);
+        for (var j = 0; j < 8; j++) outDv.setUint32(j * 4, H[j], false);
+        return out;
+    }
+
+    function toHex(bytes) {
+        var hex = '';
+        for (var i = 0; i < bytes.length; i++) {
+            hex += ('0' + bytes[i].toString(16)).slice(-2);
+        }
+        return hex;
+    }
+
+    function utf8Encode(str) {
+        return new TextEncoder().encode(str);
+    }
+
+    function utf8Decode(bytes) {
+        return new TextDecoder().decode(bytes);
+    }
+
+    function base64ToBytes(b64) {
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) {
+            bytes[i] = bin.charCodeAt(i);
+        }
+        return bytes;
+    }
+
+    function deriveKeyHex(pw) {
+        return toHex(sha256Bytes(utf8Encode('ghb-arc-2026:' + pw.trim().toLowerCase())));
+    }
+
+    function verifyHashFromKey(keyHex) {
+        return toHex(sha256Bytes(utf8Encode('ghb-verify-2026:' + keyHex)));
+    }
+
+    function xorStream(dataBytes, keyHex) {
+        var out = new Uint8Array(dataBytes.length);
+        for (var offset = 0, blockIdx = 0; offset < dataBytes.length; offset += 32, blockIdx++) {
+            var keystream = sha256Bytes(utf8Encode('ghb-stream-2026:' + keyHex + ':' + blockIdx));
+            var len = Math.min(32, dataBytes.length - offset);
+            for (var i = 0; i < len; i++) {
+                out[offset + i] = dataBytes[offset + i] ^ keystream[i];
+            }
+        }
+        return out;
+    }
+
+    var gateSection = document.getElementById('reviews-gate');
+    var gateCard = document.getElementById('reviews-gate-card');
+    var gateForm = document.getElementById('reviews-gate-form');
+    var pwInput = document.getElementById('reviews-password');
+    var errorEl = document.getElementById('reviews-error');
+    var unlockedEl = document.getElementById('reviews-unlocked');
+    var contentTemplate = document.getElementById('reviews-content-template');
+
+    function unlockWithKey(keyHex) {
+        if (verifyHashFromKey(keyHex) !== VERIFY_HASH) {
+            return false;
+        }
+        var links;
+        try {
+            links = JSON.parse(utf8Decode(xorStream(base64ToBytes(ENCRYPTED_LINKS), keyHex)));
+        } catch (e) {
+            return false;
+        }
+        if (!links || links.ok !== 'GHB_ARC') {
+            return false;
+        }
+
+        var fragment = document.importNode(contentTemplate.content, true);
+        var epubLinks = fragment.querySelectorAll('[data-epub]');
+        for (var i = 0; i < epubLinks.length; i++) {
+            var bookKey = epubLinks[i].getAttribute('data-epub');
+            if (links[bookKey]) {
+                epubLinks[i].setAttribute('href', links[bookKey]);
+            }
+        }
+
+        unlockedEl.innerHTML = '';
+        unlockedEl.appendChild(fragment);
+        gateSection.classList.add('d-none');
+        unlockedEl.classList.remove('d-none');
+        errorEl.classList.add('d-none');
+        pwInput.value = '';
+        try {
+            sessionStorage.setItem(SESSION_KEY, keyHex);
+        } catch (e) {}
+
+        window.scrollTo(0, 0);
+        return true;
+    }
+
+    // Restore unlocked session within the same tab
+    try {
+        var savedKey = sessionStorage.getItem(SESSION_KEY);
+        if (savedKey) {
+            unlockWithKey(savedKey);
+        }
+    } catch (e) {}
+
+    // Submit handler
+    gateForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var val = pwInput.value || '';
+        if (!val.trim()) {
+            errorEl.classList.remove('d-none');
+            pwInput.focus();
+            return;
+        }
+        var keyHex = deriveKeyHex(val);
+        if (!unlockWithKey(keyHex)) {
+            errorEl.classList.remove('d-none');
+            gateCard.classList.remove('reviews-shake');
+            void gateCard.offsetWidth;
+            gateCard.classList.add('reviews-shake');
+            pwInput.select();
+        }
+    });
+
+    pwInput.addEventListener('input', function () {
+        if (!errorEl.classList.contains('d-none')) {
+            errorEl.classList.add('d-none');
+        }
+    });
+
+    // Back to top
+    if (window.jQuery && $('#back-to-top').length) {
+        var scrollTrigger = 100;
+        var backToTop = function () {
+            if ($(window).scrollTop() > scrollTrigger) {
+                $('#back-to-top').addClass('show');
+            } else {
+                $('#back-to-top').removeClass('show');
+            }
+        };
+        backToTop();
+        $(window).on('scroll', backToTop);
+        $('#back-to-top').on('click', function (e) {
+            e.preventDefault();
+            $('html,body').animate({ scrollTop: 0 }, 500);
+            return false;
+        });
+    }
+})();
+</script>
+</body>
+</html>
