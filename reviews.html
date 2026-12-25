@@ -487,6 +487,17 @@ crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
 <script src="js/bootstrap.min.js"></script>
 
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7ENMB5M5T"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-F7ENMB5M5T');
+    </script>
+    <!-- End Google Analytics -->
+
 <script>
 (function () {
     'use strict';
@@ -609,7 +620,7 @@ crossorigin="anonymous"></script>
     var unlockedEl = document.getElementById('reviews-unlocked');
     var contentTemplate = document.getElementById('reviews-content-template');
 
-    function unlockWithKey(keyHex) {
+    function unlockWithKey(keyHex, fromSubmit) {
         if (verifyHashFromKey(keyHex) !== VERIFY_HASH) {
             return false;
         }
@@ -626,10 +637,23 @@ crossorigin="anonymous"></script>
         var fragment = document.importNode(contentTemplate.content, true);
         var epubLinks = fragment.querySelectorAll('[data-epub]');
         for (var i = 0; i < epubLinks.length; i++) {
-            var bookKey = epubLinks[i].getAttribute('data-epub');
-            if (links[bookKey]) {
-                epubLinks[i].setAttribute('href', links[bookKey]);
-            }
+            (function (el) {
+                var bookKey = el.getAttribute('data-epub');
+                if (links[bookKey]) {
+                    el.setAttribute('href', links[bookKey]);
+                    el.addEventListener('click', function () {
+                        if (typeof window.gtag === 'function') {
+                            window.gtag('event', 'file_download', {
+                                file_name: el.getAttribute('download') || (bookKey + '.epub'),
+                                file_extension: 'epub',
+                                link_text: bookKey === 'nanoland' ? 'Nanoland' : 'Nanoman',
+                                link_url: links[bookKey],
+                                transport_type: 'beacon'
+                            });
+                        }
+                    });
+                }
+            })(epubLinks[i]);
         }
 
         unlockedEl.innerHTML = '';
@@ -642,6 +666,10 @@ crossorigin="anonymous"></script>
             sessionStorage.setItem(SESSION_KEY, keyHex);
         } catch (e) {}
 
+        if (fromSubmit && typeof window.gtag === 'function') {
+            window.gtag('event', 'reviewer_unlock');
+        }
+
         window.scrollTo(0, 0);
         return true;
     }
@@ -650,7 +678,7 @@ crossorigin="anonymous"></script>
     try {
         var savedKey = sessionStorage.getItem(SESSION_KEY);
         if (savedKey) {
-            unlockWithKey(savedKey);
+            unlockWithKey(savedKey, false);
         }
     } catch (e) {}
 
@@ -664,7 +692,7 @@ crossorigin="anonymous"></script>
             return;
         }
         var keyHex = deriveKeyHex(val);
-        if (!unlockWithKey(keyHex)) {
+        if (!unlockWithKey(keyHex, true)) {
             errorEl.classList.remove('d-none');
             gateCard.classList.remove('reviews-shake');
             void gateCard.offsetWidth;
